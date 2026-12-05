@@ -8,6 +8,14 @@
 
 **Müşteri arızayı nasıl anlatırsa anlatsın, usta aracı lifte almadan önce nereye bakacağını bilir.**
 
+## 1.1 Araştırma brifiyle ilişki
+
+Teknokent araştırma brifinin hedefi Leyla'nın **konuşma kalitesidir** (telaffuz, prozodi, gecikme, ince ayar).
+Usta Kulağı bu hedefin yerine geçmez; brifin 6. çıktısı olan "örnek ses kayıtlarıyla desteklenen PoC" için
+**zor durumları bir araya getiren bir uygulama** olarak önerilir: marka + ek, noktalı saat, yer adı vurgusu,
+soru/uyarı tonlaması ve LLM'siz hızlı tur. Madde madde eşleme:
+[araştırma brifi izlenebilirliği](arastirma-brifi-izlenebilirlik.md).
+
 ## 2. Sorun
 
 Servis hattını arayan müşteri arızayı kendi diliyle anlatır:
@@ -135,3 +143,6 @@ Kural puanı bir olasılık değildir ve arayüzde öyle etiketlenmiştir. Gerç
 * **Proaktif kapanış.** Onarımdan 7 gün sonra giden çağrı: "Gıcırtı geçti mi?" — yanıt hafızaya
   müşteri beyanı olarak yazılır, tekrar arıza erken yakalanır.
 * **Servis şefi ısı haritası.** Sistem × teknisyen tekrar arıza dağılımı (yalnız ölçülmüş veriyle).
+* **Dinleme seti → kayıt → atıf.** `scripts/usta_kulagi_dinleme_seti.py --sentezle` yerel sunucudan Leyla
+  kayıtlarını üretir; dinleyici notları telaffuz çalışma kitabının DINLEME_QA sayfasına girer ve F5-D'nin
+  istediği "hata hangi katmanda" atfına veri olur.
