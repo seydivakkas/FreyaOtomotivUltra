@@ -14,6 +14,22 @@ Yerel çalışan, Türkçe konuşan, telefon ve mikrofon üzerinden otomotiv iş
 - **İlke:** Yeni ağır model eklemek yerine mevcut modelleri (Faster-Whisper large-v3-turbo, Qwen 2.5 7B, FreyaTTS) daha verimli ve koordineli çalıştırmak
 - **Ölçüt:** Otomotiv terim doğruluğu (bugün %48,04 → hedef %95), görüşme gecikmesi (ilk ses hedefi 1,2 s) ve söz kesme davranışı
 
+## Ürün odağı — İkinci el araç ekspertiz masası
+
+Freya’nın pilot senaryosu, ikinci el araç alım ve takas operasyonunda ekspertiz randevularının rapora dönüştürülmesi ve rapor bağlantısının gönderim takibidir. [Borusan Next’in kamuya açık alım, satım ve takas akışı](https://borusannext.com/teklif-al) sektör referansıdır. Pilot varsayımları gerçek şirket içi ölçümle henüz sınanmadı.
+
+Yönetici görünümündeki **Ekspertiz Masası**, onaylı ve raporu eksik randevuları iş listesine alır. Operatör seçilen araç ve randevuyla raporu hazırlar. Ekran PDF gerektiren kayıtları ve gönderim durumunu mevcut API yanıtlarından gösterir. Uygulama değişikliği [PoC taslak PR #4](https://github.com/seydivakkas/FreyaTTS_Automotive_PoC/pull/4) içindedir.
+
+Pilot ölçümünde üç soru izlenir.
+
+| Ölçüt | Ölçüm tanımı |
+| --- | --- |
+| Rapor bekleyen randevu | Ölçüm anında onaylı, iptal edilmemiş ve bağlı raporu bulunmayan randevu sayısı |
+| PDF üretim oranı | PDF yolu bulunan raporlar / oluşturulan raporlar |
+| Sağlayıcı gönderim oranı | En az bir sağlayıcı gönderimi kaydedilen raporlar / PDF üretilen raporlar |
+
+Rapor ve PDF oranları aynı tarih aralığındaki rapor grubuyla hesaplanır. Gönderim oranı sağlayıcı kaydını esas alır. Okundu bilgisi için ayrıca alıcı makbuzu gerekir. Başlangıç değerleri ve hedefler pilot verisiyle belirlenecek.
+
 ## Belgeler
 
 | Bölüm | İçerik |
