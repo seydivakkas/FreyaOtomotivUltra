@@ -54,7 +54,7 @@ hedefin kendisidir; Usta Kulağı bu hedefi **gösteren uygulama** (brif çıkt�
 | Brif maddesi | Planda | PoC bugün | Usta Kulağı katkısı | Durum |
 | --- | --- | --- | --- | --- |
 | LLM ile birlikte çalışma | F3, M06 | LLM gerektiren tur ~6 s (tek örnek) | Arıza kabul turu **LLM'e gitmez** (test SK86) | Yapısal `PASS` |
-| Streaming TTS, düşük gecikme | [F2-C](../execution/packages/W4/F2-C-akis-tanima.md), F5-A, F6-A | İlk ses 1,4–3,2 s LLM'siz turlarda (tek örnek) | Kabul analizi CPU p50 0,46 ms / p95 0,72 ms / p99 0,84 ms, n=1800, hata 0 (bulut CPU; **TTFA değildir**, toplanmaz) | Hedef 1,2 s p95: ölçüm bekleniyor |
+| Streaming TTS, düşük gecikme | [F2-C](../execution/packages/W4/F2-C-akis-tanima.md), F5-A, F6-A | İlk ses 1,4–3,2 s LLM'siz turlarda (tek örnek) | Kabul analizi CPU p50 0,44 / p95 0,55 / p99 0,68 ms, n=1800, hata 0 (PoC `evidence/URUN-USTA-KULAGI/20261205-1923-5d0bdf5`, 2 çekirdekli bulut CPU; önceki çalıştırmada p95 0,72 ms — hedef makinede tekrar ölçülmeli; **TTFA değildir**, toplanmaz) | Hedef 1,2 s p95: ölçüm bekleniyor |
 | TTFA, RTF, toplam gecikme | [gecikme bütçesi](../01-architecture/latency-budget.md) | p95 ölçümü yok | Beklenen yanıt türü (C6 `expected_slot`) F1 tur sonu profili için hazır | `NOT_RUN` |
 | Barge-in | [F1-B](../execution/packages/W3/F1-B-soz-kesme.md) | Ölçülmedi | Güvenlik parçası `interruptible=false` önerisi | `NOT_RUN` |
 | Telefon kalitesi, SIP/Asterisk | [F6-D](../execution/packages/W5/F6-D-chan-websocket.md), [ADR-X-01](../01-architecture/adr/ADR-X-01-asterisk-dagitim.md), [G5](../execution/stages/G5-gercek-insan-sip.md) | Gerçek SIP ve insan sesi `HOLD` | — | `HOLD` |
